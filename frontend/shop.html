@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PALESSI — Modern Goods</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showShop()">PALESSI</a>
+  <div class="nav-right">
+    <button class="nav-link" onclick="showShop()">Shop</button>
+    <button class="nav-link">About</button>
+    <button class="cart-btn" onclick="openCart()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== SHOP SECTION ===== -->
+<div id="shop-section">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Crafted with<br><em>intention.</em></h1>
+      <p>A curated selection of objects that make everyday life more considered. Minimal by design, lasting by nature.</p>
+      <button class="hero-cta" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">Explore the Collection</button>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M535.3 70.7C541.7 64.6 551 62.4 559.6 65.2C569.4 68.5 576 77.7 576 88L576 274.9C576 406.1 467.9 512 337.2 512C260.2 512 193.8 462.5 169.7 393.3C134.3 424.1 112 469.4 112 520C112 533.3 101.3 544 88 544C74.7 544 64 533.3 64 520C64 445.1 102.2 379.1 160.1 340.3C195.4 316.7 237.5 304 280 304L360 304C373.3 304 384 293.3 384 280C384 266.7 373.3 256 360 256L280 256C240.3 256 202.7 264.8 169 280.5C192.3 210.5 258.2 160 336 160C402.4 160 451.8 137.9 484.7 116C503.9 103.2 520.2 87.9 535.4 70.7z"/></svg></div>
+        <p>Sustainably sourced materials, ethically made</p>
+      </div>
+      <div class="hero-card" style="margin-top: 2rem;">
+        <div class="hero-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M465.4 192L431.1 144L209 144L174.7 192L465.4 192zM96 212.5C96 199.2 100.2 186.2 107.9 175.3L156.9 106.8C168.9 90 188.3 80 208.9 80L431 80C451.7 80 471.1 90 483.1 106.8L532 175.3C539.8 186.2 543.9 199.2 543.9 212.5L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 212.5z"/></svg></div>
+        <p>Free shipping on orders over ₹2,500</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div>
+    <div class="section-header">
+      <h2>The Collection</h2>
+      <span id="productCount">12 items</span>
+    </div>
+
+    <div id="products-section">
+      <div class="filter-bar" style="padding: 1.5rem 2rem 0;">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('kitchen', this)">Kitchen</button>
+        <button class="filter-btn" onclick="filterProducts('stationery', this)">Stationery</button>
+        <button class="filter-btn" onclick="filterProducts('living', this)">Living</button>
+        <button class="filter-btn" onclick="filterProducts('personal', this)">Personal</button>
+      </div>
+      <div class="product-grid" id="productGrid" style="padding: 1.5rem 2rem;"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== CHECKOUT SECTION ===== -->
+<div id="checkout-section">
+  <div class="checkout-wrap">
+    <div>
+      <button class="checkout-back" onclick="showShop()">← Back to shop</button>
+      <h1 class="checkout-title">Checkout</h1>
+
+      <div class="checkout-steps">
+        <button class="step-tab active" id="tab-info" onclick="goToStep('info')">Information</button>
+        <button class="step-tab" id="tab-shipping" onclick="goToStep('shipping')">Shipping</button>
+        <button class="step-tab" id="tab-payment" onclick="goToStep('payment')">Payment</button>
+      </div>
+
+      <!-- Step: Information -->
+      <div id="step-info">
+        <div class="form-section">
+          <h3>Contact</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Email address</label>
+              <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>Shipping address</h3>
+          <div class="form-grid cols2" style="margin-bottom: 12px;">
+            <div class="field"><label>First name</label><input type="text" id="firstName" placeholder="Riya"></div>
+            <div class="field"><label>Last name</label><input type="text" id="lastName" placeholder="Sharma"></div>
+          </div>
+          <div class="form-grid" style="margin-bottom: 12px;">
+            <div class="field"><label>Address</label><input type="text" id="address" placeholder="123 Main Street"></div>
+          </div>
+          <div class="form-grid cols2" style="margin-bottom: 12px;">
+            <div class="field"><label>City</label><input type="text" id="city" placeholder="Bengaluru"></div>
+            <div class="field"><label>State</label>
+              <select id="state">
+                <option>Karnataka</option><option>Maharashtra</option><option>Delhi</option>
+                <option>Tamil Nadu</option><option>Telangana</option><option>Gujarat</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid cols2">
+            <div class="field"><label>PIN code</label><input type="text" id="pin" placeholder="560001"></div>
+            <div class="field"><label>Phone</label><input type="tel" id="phone" placeholder="+91 98765 43210"></div>
+          </div>
+        </div>
+        <button class="next-btn" onclick="goToStep('shipping')">Continue to Shipping →</button>
+      </div>
+
+      <!-- Step: Shipping -->
+      <div id="step-shipping" style="display:none;">
+        <div class="form-section">
+          <h3>Shipping method</h3>
+          <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem;">
+            <label class="pay-opt" style="width: 100%; justify-content: space-between; cursor: pointer;">
+              <span style="display:flex; align-items:center; gap: 10px;"><input type="radio" name="shipping" value="standard" checked style="accent-color: var(--ink)"><span>📦 Standard Delivery (5–7 business days)</span></span>
+              <span>Free</span>
+            </label>
+            <label class="pay-opt" style="width: 100%; justify-content: space-between; cursor: pointer;">
+              <span style="display:flex; align-items:center; gap: 10px;"><input type="radio" name="shipping" value="express" style="accent-color: var(--ink)"><span>⚡ Express Delivery (2–3 business days)</span></span>
+              <span>₹199</span>
+            </label>
+            <label class="pay-opt" style="width: 100%; justify-content: space-between; cursor: pointer;">
+              <span style="display:flex; align-items:center; gap: 10px;"><input type="radio" name="shipping" value="overnight" style="accent-color: var(--ink)"><span>🚀 Overnight Delivery (next business day)</span></span>
+              <span>₹499</span>
+            </label>
+          </div>
+        </div>
+        <button class="next-btn" onclick="goToStep('payment')">Continue to Payment →</button>
+      </div>
+
+      <!-- Step: Payment -->
+      <div id="step-payment" style="display:none;">
+        <div class="form-section">
+          <h3>Payment method</h3>
+          <div class="payment-methods">
+            <button class="pay-opt selected" onclick="selectPay(this, 'card')"><span>💳</span> Credit / Debit Card</button>
+            <button class="pay-opt" onclick="selectPay(this, 'upi')"><span>📱</span> UPI</button>
+            <button class="pay-opt" onclick="selectPay(this, 'cod')"><span>🏠</span> Cash on Delivery</button>
+          </div>
+
+          <div id="card-fields">
+            <div class="form-grid" style="margin-bottom: 12px;">
+              <div class="field"><label>Card number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+            </div>
+            <div class="form-grid cols3">
+              <div class="field"><label>Expiry</label><input type="text" placeholder="MM / YY"></div>
+              <div class="field"><label>CVV</label><input type="text" placeholder="•••" maxlength="4"></div>
+              <div></div>
+            </div>
+            <div class="form-grid" style="margin-top: 12px;">
+              <div class="field"><label>Name on card</label><input type="text" placeholder="Full name"></div>
+            </div>
+          </div>
+
+          <div id="upi-fields" style="display:none;">
+            <div class="form-grid">
+              <div class="field"><label>UPI ID</label><input type="text" placeholder="yourname@upi"></div>
+            </div>
+          </div>
+
+          <div id="cod-fields" style="display:none; padding: 1rem; background: var(--accent-light); border-radius: 4px; font-size: 14px; color: var(--ink-light);">
+            Pay when your order arrives. Additional ₹40 COD handling fee applies.
+          </div>
+        </div>
+
+        <button class="next-btn" style="background: var(--accent);" onclick="placeOrder()">Place Order →</button>
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary" id="orderSummary"></div>
+  </div>
+</div>
+
+<!-- ===== CONFIRMATION ===== -->
+<div id="confirm-section">
+  <div class="confirm-wrap">
+    <h1>Order Confirmed!</h1>
+    <p>Thank you for shopping with PALESSI. Your order has been received and is being prepared with care. You'll receive a confirmation email shortly.</p>
+    <div class="order-number">
+      <small>Order Number</small>
+      <strong id="confirmOrderNum">#ARO-00000</strong>
+    </div>
+    <div class="confirm-details">
+      <h3>Order Summary</h3>
+      <div class="order-items" id="confirmItems"></div>
+    </div>
+    <button class="shop-again-btn" onclick="resetShop()">Continue Shopping</button>
+  </div>
+</div>
+
+<footer>
+  © 2025 PALESSI — Crafted goods for considered living. &nbsp;|&nbsp; Free returns within 30 days
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay">
+  <div class="cart-backdrop" onclick="closeCart()"></div>
+  <div class="cart-panel">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
